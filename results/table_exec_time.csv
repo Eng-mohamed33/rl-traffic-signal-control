@@ -1,0 +1,8 @@
+method,dec_ms
+Fixed-time,0.0
+Actuated (rule-based),0.008
+Random,0.007
+DQN (independent),0.034
+DQN (cooperative),0.034
+PPO (independent),0.048
+PPO (cooperative),0.049

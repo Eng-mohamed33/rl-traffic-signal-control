@@ -1,0 +1,5 @@
+Method,start_wait,final_wait,episodes_to_90pct,train_seconds
+DQN (cooperative),39.9,26.4,292,71.7
+DQN (independent),39.8,26.8,256,66.8
+PPO (cooperative),51.2,31.3,177,50.0
+PPO (independent),47.6,29.5,177,45.0

@@ -1,0 +1,138 @@
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+==== DQN (independent) - agent 0 ====
+Top SHAP features: queue_S (0.5731), phase_EW (0.343), queue_W (0.33), queue_N (0.2216)
+Surrogate decision-tree fidelity (held-out): 0.819  | majority-action baseline: 0.521
+|--- queue_S <= 0.5
+|   |--- queue_W <= 0.5
+|   |   |--- phase_EW <= 0.5
+|   |   |   |--- -> NS green
+|   |   |--- phase_EW >  0.5
+|   |   |   |--- -> EW green
+|   |--- queue_W >  0.5
+|   |   |--- queue_E <= 0.5
+|   |   |   |--- -> EW green
+|   |   |--- queue_E >  0.5
+|   |   |   |--- -> EW green
+|--- queue_S >  0.5
+|   |--- queue_W <= 2.5
+|   |   |--- queue_N <= 5.5
+|   |   |   |--- -> NS green
+|   |   |--- queue_N >  5.5
+|   |   |   |--- -> NS green
+|   |--- queue_W >  2.5
+|   |   |--- -> EW green
+
+Example: Chose NS green. Supporting: the signal is currently EW; the S queue has 8 vehicle(s); the N queue has 9 vehicle(s). Against: the W queue has 3 vehicle(s); the current phase has run 15s.
+   Counterfactual: Decision would flip to EW if queue_W rose by 14 vehicle(s).
+Example: Chose EW green. Supporting: the W queue has 7 vehicle(s); the signal is currently NS; the E queue has 5 vehicle(s). Against: the S queue has 7 vehicle(s); the N queue has 8 vehicle(s).
+   Counterfactual: Decision would flip to NS if queue_E rose by 5 vehicle(s).
+Example: Chose EW green. Supporting: the W queue has 7 vehicle(s); the signal is currently NS; the E queue has 3 vehicle(s). Against: the S queue has 5 vehicle(s); the current phase has run 15s.
+   Counterfactual: Decision would flip to NS if queue_W rose by 8 vehicle(s).
+
+==== DQN (cooperative) - agent 0 ====
+Top SHAP features: queue_S (0.5986), phase_NS (0.4306), phase_EW (0.3712), time_in_phase (0.2324)
+Surrogate decision-tree fidelity (held-out): 0.786  | majority-action baseline: 0.675
+|--- queue_W <= 1.5
+|   |--- phase_NS <= 0.5
+|   |   |--- queue_S <= 0.5
+|   |   |   |--- -> EW green
+|   |   |--- queue_S >  0.5
+|   |   |   |--- -> NS green
+|   |--- phase_NS >  0.5
+|   |   |--- queue_E <= 1.5
+|   |   |   |--- -> NS green
+|   |   |--- queue_E >  1.5
+|   |   |   |--- -> NS green
+|--- queue_W >  1.5
+|   |--- upstream_q_N <= 2.5
+|   |   |--- queue_E <= 0.5
+|   |   |   |--- -> EW green
+|   |   |--- queue_E >  0.5
+|   |   |   |--- -> EW green
+|   |--- upstream_q_N >  2.5
+|   |   |--- -> NS green
+
+Example: Chose NS green. Supporting: the S queue has 7 vehicle(s); the signal is currently EW; the N queue has 7 vehicle(s). Against: 8 vehicle(s) queued upstream on the W approach; the current phase has run 15s.
+   Counterfactual: Decision would flip to EW if queue_S dropped by 5 vehicle(s).
+Example: Chose NS green. Supporting: the S queue has 7 vehicle(s); the signal is currently EW; the N queue has 7 vehicle(s). Against: the current phase has run 15s; the W queue has 5 vehicle(s).
+   Counterfactual: Decision would flip to EW if queue_S dropped by 5 vehicle(s).
+Example: Chose NS green. Supporting: the S queue has 6 vehicle(s); the signal is currently EW; the N queue has 7 vehicle(s). Against: the current phase has run 15s; 6 vehicle(s) queued upstream on the W approach.
+   Counterfactual: Decision would flip to EW if queue_S dropped by 6 vehicle(s).
+
+==== PPO (independent) - agent 0 ====
+Top SHAP features: queue_N (0.278), queue_S (0.2511), queue_W (0.2117), queue_E (0.1962)
+Surrogate decision-tree fidelity (held-out): 0.816  | majority-action baseline: 0.609
+|--- phase_NS <= 0.5
+|   |--- queue_W <= 0.5
+|   |   |--- queue_N <= 1.5
+|   |   |   |--- -> NS green
+|   |   |--- queue_N >  1.5
+|   |   |   |--- -> NS green
+|   |--- queue_W >  0.5
+|   |   |--- -> NS green
+|--- phase_NS >  0.5
+|   |--- queue_N <= 4.5
+|   |   |--- queue_E <= 0.5
+|   |   |   |--- -> EW green
+|   |   |--- queue_E >  0.5
+|   |   |   |--- -> EW green
+|   |--- queue_N >  4.5
+|   |   |--- -> NS green
+
+Example: Chose EW green. Supporting: the W queue has 11 vehicle(s); the E queue has 3 vehicle(s); the signal is currently EW. Against: the N queue has 14 vehicle(s); the S queue has 6 vehicle(s).
+   Counterfactual: Decision would flip to NS if queue_E dropped by 2 vehicle(s).
+Example: Chose EW green. Supporting: the W queue has 6 vehicle(s); the E queue has 4 vehicle(s); the signal is currently EW. Against: the S queue has 6 vehicle(s); the N queue has 12 vehicle(s).
+   Counterfactual: Decision would flip to NS if queue_E dropped by 2 vehicle(s).
+Example: Chose EW green. Supporting: the W queue has 10 vehicle(s); the E queue has 7 vehicle(s); the current phase has run 15s. Against: the N queue has 12 vehicle(s); the signal is currently NS.
+   Counterfactual: Decision would flip to NS if queue_S rose by 4 vehicle(s).
+
+==== PPO (cooperative) - agent 0 ====
+Top SHAP features: phase_EW (0.2688), upstream_q_N (0.1861), neighbour_phase_W (0.1646), queue_S (0.1415)
+Surrogate decision-tree fidelity (held-out): 0.910  | majority-action baseline: 0.538
+|--- phase_EW <= 0.5
+|   |--- upstream_q_N <= 1.5
+|   |   |--- queue_E <= 0.5
+|   |   |   |--- -> EW green
+|   |   |--- queue_E >  0.5
+|   |   |   |--- -> EW green
+|   |--- upstream_q_N >  1.5
+|   |   |--- time_in_phase <= 17.5
+|   |   |   |--- -> EW green
+|   |   |--- time_in_phase >  17.5
+|   |   |   |--- -> NS green
+|--- phase_EW >  0.5
+|   |--- upstream_q_W <= 0.5
+|   |   |--- -> NS green
+|   |--- upstream_q_W >  0.5
+|   |   |--- -> NS green
+
+Example: Chose EW green. Supporting: the W queue has 7 vehicle(s); 8 vehicle(s) queued upstream on the W approach; the E queue has 4 vehicle(s). Against: the S queue has 4 vehicle(s); the signal is currently EW.
+   Counterfactual: Decision would flip to NS if queue_E dropped by 1 vehicle(s).
+Example: Chose EW green. Supporting: the E queue has 6 vehicle(s); the W queue has 5 vehicle(s); 4 vehicle(s) queued upstream on the W approach. Against: the N queue has 8 vehicle(s); 7 vehicle(s) queued upstream on the N approach.
+   Counterfactual: Decision would flip to NS if queue_S rose by 5 vehicle(s).
+Example: Chose EW green. Supporting: the W queue has 8 vehicle(s); the E queue has 6 vehicle(s); 4 vehicle(s) queued upstream on the W approach. Against: 8 vehicle(s) queued upstream on the N approach; the N queue has 7 vehicle(s).
+   Counterfactual: Decision would flip to NS if queue_S rose by 7 vehicle(s).
+

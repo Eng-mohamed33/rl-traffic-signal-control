@@ -1,0 +1,13 @@
+run,first10,last10,train_seconds
+dqn_coop_s0,33.2,30.0,139
+dqn_coop_s1,27.1,30.7,142
+dqn_coop_s2,23.7,33.1,139
+dqn_indep_s0,32.7,28.5,139
+dqn_indep_s1,27.5,30.3,139
+dqn_indep_s2,24.2,30.8,137
+ppo_coop_s0,29.8,31.7,134
+ppo_coop_s1,26.3,30.8,131
+ppo_coop_s2,23.7,32.2,133
+ppo_indep_s0,30.3,31.5,130
+ppo_indep_s1,28.3,31.4,132
+ppo_indep_s2,22.8,31.6,129

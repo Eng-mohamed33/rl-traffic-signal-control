@@ -1,0 +1,7 @@
+method,low,normal,peak,unbalanced,Average
+Fixed-time,409.5,942.1,1410.8,989.2,937.9
+Actuated (rule-based),417.2,966.7,1310.3,1108.6,950.7
+DQN (independent),420.6,974.0,1283.8,1107.6,946.5
+DQN (cooperative),423.1,973.0,1345.4,1118.8,965.1
+PPO (independent),421.0,968.6,1384.5,1120.7,973.7
+PPO (cooperative),419.1,971.9,1384.5,1117.6,973.3

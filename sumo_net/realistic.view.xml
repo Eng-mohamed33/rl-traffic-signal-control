@@ -1,0 +1,9 @@
+<viewsettings>
+    <viewport zoom="170" x="300" y="300"/>
+    <scheme name="real world">
+        <background backgroundColor="86,125,70" showGrid="0"/>
+        <edges laneEdgeMode="0" laneShowBorders="1" showLinkDecals="1" showLinkRules="1" showRails="1" hideConnectors="0" widthExaggeration="2.0"/>
+        <vehicles vehicleMode="0" vehicleQuality="2" showBlinker="1" vehicle_exaggeration="2.0" vehicle_minSize="3"/>
+        <junctions showLane2Lane="0" drawShape="1" drawCrossingsAndWalkingareas="1"/>
+    </scheme>
+</viewsettings>

@@ -1,0 +1,30 @@
+                                  avg_wait_per_vehicle  avg_queue  throughput     ret
+method                scenario                                                       
+Actuated (rule-based) low                        14.05       0.56      372.90  -26.64
+                      normal                     17.59       1.33      703.00  -63.84
+                      peak                       49.76       5.75      955.30 -275.82
+                      unbalanced                 27.90       2.46      798.00 -118.21
+DQN (cooperative)     low                        13.85       0.54      369.37  -26.07
+                      normal                     17.78       1.34      703.20  -64.55
+                      peak                       45.03       5.20      983.30 -249.61
+                      unbalanced                 24.22       2.18      819.33 -104.78
+DQN (independent)     low                        14.48       0.57      368.23  -27.19
+                      normal                     18.24       1.37      698.77  -66.00
+                      peak                       44.18       5.12      987.90 -245.55
+                      unbalanced                 23.67       2.12      815.97 -101.62
+Fixed-time            low                        19.82       0.77      358.80  -37.17
+                      normal                     23.97       1.81      689.80  -86.98
+                      peak                       43.91       5.06      981.70 -242.97
+                      unbalanced                 55.23       4.94      710.70 -237.14
+PPO (cooperative)     low                        13.97       0.55      370.10  -26.31
+                      normal                     18.21       1.38      701.90  -66.07
+                      peak                       48.22       5.55      963.30 -266.56
+                      unbalanced                 25.50       2.29      819.00 -110.16
+PPO (independent)     low                        13.40       0.52      368.83  -25.12
+                      normal                     18.12       1.36      698.63  -65.38
+                      peak                       46.89       5.43      974.00 -260.55
+                      unbalanced                 25.53       2.29      818.57 -110.02
+Random                low                        18.80       0.73      362.70  -35.13
+                      normal                     27.64       2.09      691.50 -100.32
+                      peak                       58.69       6.79      936.50 -325.86
+                      unbalanced                 64.01       5.75      692.50 -276.18

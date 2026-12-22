@@ -1,0 +1,11 @@
+<!-- Cosmetic vehicle types for the SUMO window only: same car-following parameters as the default vehicle,
+     so traffic dynamics and results do not change - only colours / body shapes differ. -->
+<additional>
+    <vType id="car_red"    color="190,30,30"   guiShape="passenger/sedan"/>
+    <vType id="car_blue"   color="30,80,190"   guiShape="passenger/hatchback"/>
+    <vType id="car_white"  color="240,240,240" guiShape="passenger/sedan"/>
+    <vType id="car_silver" color="170,175,180" guiShape="passenger/wagon"/>
+    <vType id="car_black"  color="35,35,35"    guiShape="passenger/hatchback"/>
+    <vType id="car_yellow" color="235,190,30"  guiShape="passenger/sedan"/>
+    <vType id="car_green"  color="40,130,70"   guiShape="passenger/wagon"/>
+</additional>

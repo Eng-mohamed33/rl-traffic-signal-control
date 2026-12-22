@@ -1,0 +1,23 @@
+# ===== SETUP (from rl_traffic_project folder) =====
+pip install -r requirements.txt
+cd src
+$env:ENV_KIND="sumo"
+
+# ===== GUI =====
+python Final_System.py --algo dqn --coop 1 --scenario low --gui --delay 300
+python Final_System.py --algo dqn --coop 1 --scenario normal --gui --delay 300
+python Final_System.py --algo dqn --coop 1 --scenario peak --gui --delay 300
+python Final_System.py --algo dqn --coop 1 --scenario unbalanced --gui --delay 300
+python Final_System.py --algo ppo --coop 1 --scenario unbalanced --gui --delay 300
+
+# ===== GIF =====
+python Final_System.py --algo dqn --coop 1 --scenario unbalanced --gif
+
+# ===== EVALUATION =====
+python Experimental_Evaluation.py fixed fixed15 actuated random dqn_indep_s0 dqn_indep_s1 dqn_indep_s2 dqn_coop_s0 dqn_coop_s1 dqn_coop_s2 ppo_indep_s0 ppo_indep_s1 ppo_indep_s2 ppo_coop_s0 ppo_coop_s1 ppo_coop_s2
+
+# ===== RESULTS ANALYSIS =====
+python Results_Analysis.py
+
+# ===== EXPLAINABLE AI =====
+python Explainable_AI.py

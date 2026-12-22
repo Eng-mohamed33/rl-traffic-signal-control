@@ -1,0 +1,9 @@
+Method,low,normal,peak,unbalanced,Average
+Fixed-time,253,384,443,365,361
+Fixed-time (15 s),256,403,505,399,391
+Actuated (rule-based),257,398,503,429,397
+Random,253,394,477,372,374
+DQN (independent),255,401,503,426,396
+DQN (cooperative),256,400,509,428,398
+PPO (independent),256,400,500,428,396
+PPO (cooperative),256,400,500,427,396
